@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Built at Home | The Gym By Me</title>
+<meta name="description" content="Every muscle. 60 exercises. Zero gym. A 107-page illustrated guide with a 12-week plan.">
+<meta name="theme-color" content="#141b52">
+<link rel="preload" as="image" href="book.webp">
+<style>
+@font-face{font-family:A;font-display:swap;src:url(anton.woff2)}
+@font-face{font-family:B;font-weight:500;font-display:swap;src:url(barlow-500.woff2)}
+@font-face{font-family:B;font-weight:700;font-display:swap;src:url(barlow-700.woff2)}
+*{box-sizing:border-box;margin:0}
+body{background:#0f1542 radial-gradient(circle at 50% 270px,#3547b8,#141b52 330px,#0f1542 620px) no-repeat;color:#fff;font:500 17px/1.4 B,Arial,sans-serif;min-height:100vh;padding:20px 20px 125px;text-align:center}
+main{max-width:430px;margin:auto}
+h1{font:400 39px/1.12 A,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}h1 b{color:#ffc93c;font-weight:400}
+.sub{margin-top:7px;color:#d5dbff}
+.book{display:block;width:min(58vw,245px);height:auto;margin:10px auto 6px}
+ul{list-style:none;padding:0;text-align:left;display:grid;gap:9px;margin-top:10px}
+li{background:#fbf5e6;color:#1b2260;border-radius:13px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+li i{font-style:normal;font-size:23px}li b{color:#b8261e}
+.fine{margin-top:16px;font-size:13.5px;color:#bcc4f2}
+.bar{position:fixed;inset:auto 0 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#0a0e30;box-shadow:0 -6px 20px #0006}
+.bar div{max-width:430px;margin:auto}
+.go{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 12px;border-radius:15px;background:#ffc93c;color:#141b52;font-weight:700;font-size:21px;text-decoration:none}
+.go:active{background:#e5ae20}.go span{background:#141b52;color:#fff;border-radius:9px;padding:4px 10px;font-size:18px}
+.note{font-size:13.5px;color:#bcc4f2;margin-top:7px}
+</style>
+<main>
+<h1>No gym? <b>No excuse.</b></h1>
+<p class="sub">Every muscle. 60 exercises. All at home.</p>
+<img class="book" src="book.webp" width="554" height="841" alt="Built at Home book cover">
+<ul>
+<li><i>🔴</i><span><b>Start and finish pictures</b> for every exercise, working muscle in red</span></li>
+<li><i>📅</i><span><b>12-week plan.</b> Open the page, do the workout</span></li>
+<li><i>🎯</i><span>Sets and reps for <b>beginner to advanced</b></span></li>
+<li><i>🎒</i><span>All you need: <b>a backpack, a chair, a table and a towel</b></span></li>
+<li><i>🍗</i><span><b>Food, warm-up and tracker</b> pages included</span></li>
+</ul>
+<p class="fine">107-page PDF in English. General information, not medical advice.</p>
+</main>
+<div class="bar"><div>
+<a class="go" id="go" href="https://thegymbyme.gumroad.com/l/built-at-home">Get the book <span>$9.99</span></a>
+<p class="note">Download right after payment</p>
+</div></div>
+<script>
+// In Instagram, Facebook or TikTok the button hands the page to the phone's real browser; if that fails it opens here.
+const path='thegymbyme.gumroad.com/l/built-at-home',web='https://'+path,ua=navigator.userAgent,go=document.getElementById('go');
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
+const out=/Android/i.test(ua)?'intent://'+path+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':/iPhone|iPad|iPod/i.test(ua)?'x-safari-'+web:web;
+if(inApp)go.addEventListener('click',e=>{e.preventDefault();location.href=out;setTimeout(()=>{if(!document.hidden)location.href=web},4000)});
+</script>
+</html>
