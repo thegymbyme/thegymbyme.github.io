@@ -40,14 +40,16 @@ li i{font-style:normal;font-size:23px}li b{color:#b8261e}
 <p class="fine">107-page PDF in English. General information, not medical advice.</p>
 </main>
 <div class="bar"><div>
-<a class="go" id="go" href="https://thegymbyme.gumroad.com/l/built-at-home">Get the book <span>$9.99</span></a>
-<p class="note">Download right after payment</p>
+<a class="go" id="go" href="https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH">Get the book <span id="pr">$7.99</span></a>
+<p class="note" id="nt">Launch price until Jan 23, then <b>$29.99</b></p>
 </div></div>
 <script>
 // In Instagram, Facebook or TikTok the button hands the page to the phone's real browser; if that fails it opens here.
-const path='thegymbyme.gumroad.com/l/built-at-home',web='https://'+path,ua=navigator.userAgent,go=document.getElementById('go');
+const path='thegymbyme.gumroad.com/l/built-at-home/LAUNCH',web='https://'+path,ua=navigator.userAgent,go=document.getElementById('go');
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
 const out=/Android/i.test(ua)?'intent://'+path+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':/iPhone|iPad|iPod/i.test(ua)?'x-safari-'+web:web;
 if(inApp)go.addEventListener('click',e=>{e.preventDefault();location.href=out;setTimeout(()=>{if(!document.hidden)location.href=web},4000)});
+// The launch price ends with the Gumroad discount code.
+if(Date.now()>=Date.UTC(2027,0,24)){document.getElementById('pr').textContent='$29.99';document.getElementById('nt').textContent='Download right after payment'}
 </script>
 </html>
