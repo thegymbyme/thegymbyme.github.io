@@ -121,12 +121,12 @@ const path='thegymbyme.gumroad.com/l/built-at-home/LAUNCH',web='https://'+path,u
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
 const out=/Android/i.test(ua)?'intent://'+path+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':/iPhone|iPad|iPod/i.test(ua)?'x-safari-'+web:web;
 go.addEventListener('click',e=>{if(slid){slid=0;e.preventDefault();return}if(!inApp)return;e.preventDefault();leave()});
-/* While the "leave the app?" message is open the shop loads behind it, so "Go back" lands on the shop at once. If the real browser opened, this page is hidden and stays as it is. */
-let lt=0,ft=0,out1=0;const here=()=>{stop();if(!document.hidden)location.href=web},stop=()=>{clearTimeout(lt);clearTimeout(ft);out1=0};
-const leave=()=>{stop();out1=performance.now();location.href=out;lt=setTimeout(here,1500)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-addEventListener('focus',()=>{if(out1){clearTimeout(ft);ft=setTimeout(here,350)}});
-addEventListener('pointerdown',()=>{if(out1&&performance.now()-out1>400)here()},true);
+/* Instagram's "leave the app?" message hides or even reloads this page. So the tap is remembered, and the shop opens here by itself: behind the message after a second, or as soon as the visitor is back in any way. */
+let t0=0,lt=0;const mark=x=>{t0=x;try{x?sessionStorage.setItem('left',x):sessionStorage.removeItem('left')}catch(e){}},left=()=>{let x=t0;try{x=x||+sessionStorage.getItem('left')}catch(e){}return x&&Date.now()-x<18e5?x:0};
+const here=()=>{if(!left())return;clearTimeout(lt);mark(0);location.href=web},back=()=>{const x=left();if(x&&!document.hidden){clearTimeout(lt);lt=setTimeout(here,Math.max(60,x+600-Date.now()))}};
+const leave=()=>{mark(Date.now());location.href=out;clearTimeout(lt);lt=setTimeout(here,1000)};
+document.addEventListener('visibilitychange',back);for(const n of ['pageshow','focus','popstate'])addEventListener(n,back);
+addEventListener('pointerdown',()=>{const x=left();if(x&&Date.now()-x>400)here()},true);
 /* The launch price ends with the Gumroad discount code. */
 if(Date.now()>=Date.UTC(2027,0,24)){$('now').textContent='$29.99';$('side').innerHTML='<b>107-page PDF</b>';$('till').remove()}
 
