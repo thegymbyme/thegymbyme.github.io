@@ -6,6 +6,6 @@
 <script>
 // Opened in the phone's real browser: count it, then go straight to the shop.
 const q=new URLSearchParams(location.search),f=/^(instagram|facebook|tiktok)$/.test(q.get('f'))?q.get('f'):'other',s=q.get('s')||'',ua=navigator.userAgent;
-if(!q.has('test')&&/^[a-z0-9]{8,16}$/.test(s))try{navigator.sendBeacon('https://kwakrxgmfydsdrwxwjbo.supabase.co/rest/v1/rpc/hit?apikey=sb_publishable_6sEXg5pUWHQkvsEGoWIZSg_aJ0TD0QD',['gym','browser',f,/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':'other',s].join('|'))}catch(e){}
+if(!q.has('test')&&/^[a-z0-9]{8,16}$/.test(s))try{navigator.sendBeacon('https://kwakrxgmfydsdrwxwjbo.supabase.co/functions/v1/hit',['gym','browser',f,/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':'other',s].join('|'))}catch(e){}
 location.replace('https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH?utm_source='+f+'&utm_medium=browser');
 </script>
