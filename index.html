@@ -1,55 +1,146 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Built at Home | The Gym By Me</title>
 <meta name="description" content="Every muscle. 60 exercises. Zero gym. A 107-page illustrated guide with a 12-week plan.">
 <meta name="theme-color" content="#141b52">
-<link rel="preload" as="image" href="book.webp">
+<link rel="preconnect" href="https://thegymbyme.gumroad.com">
+<link rel="preconnect" href="https://assets.gumroad.com" crossorigin>
 <style>
-@font-face{font-family:A;font-display:swap;src:url(anton.woff2)}
-@font-face{font-family:B;font-weight:500;font-display:swap;src:url(barlow-500.woff2)}
-@font-face{font-family:B;font-weight:700;font-display:swap;src:url(barlow-700.woff2)}
-*{box-sizing:border-box;margin:0}
-body{background:#0f1542 radial-gradient(circle at 50% 270px,#3547b8,#141b52 330px,#0f1542 620px) no-repeat;color:#fff;font:500 17px/1.4 B,Arial,sans-serif;min-height:100vh;padding:20px 20px 125px;text-align:center}
-main{max-width:430px;margin:auto}
-h1{font:400 39px/1.12 A,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px}h1 b{color:#ffc93c;font-weight:400}
-.sub{margin-top:7px;color:#d5dbff}
-.book{display:block;width:min(58vw,245px);height:auto;margin:10px auto 6px}
-ul{list-style:none;padding:0;text-align:left;display:grid;gap:9px;margin-top:10px}
-li{background:#fbf5e6;color:#1b2260;border-radius:13px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-li i{font-style:normal;font-size:23px}li b{color:#b8261e}
-.fine{margin-top:16px;font-size:13.5px;color:#bcc4f2}
-.bar{position:fixed;inset:auto 0 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#0a0e30;box-shadow:0 -6px 20px #0006}
-.bar div{max-width:430px;margin:auto}
-.go{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 12px;border-radius:15px;background:#ffc93c;color:#141b52;font-weight:700;font-size:21px;text-decoration:none}
-.go:active{background:#e5ae20}.go span{background:#141b52;color:#fff;border-radius:9px;padding:4px 10px;font-size:18px}
-.note{font-size:13.5px;color:#bcc4f2;margin-top:7px}
+@font-face{font-family:M;font-display:swap;src:url(anton.woff2)}
+@font-face{font-family:T;font-weight:500;font-display:swap;src:url(barlow-500.woff2)}
+@font-face{font-family:T;font-weight:800;font-display:swap;src:url(barlow-700.woff2)}
+:root{color-scheme:dark;--green:#1b2468;--deep:#b98508;--gold:#ffc93c;--ink:#fff;--soft:#c3caf5;--bg:#141b52;--u:min(1vh,7.4px)}
+@supports(height:1svh){:root{--u:min(1svh,7.4px)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{background:radial-gradient(circle at 50% 38%,#3547b8,#141b52 62%,#0f1542);color:var(--ink);font:500 17px/1.45 T,Tahoma,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+#sc{height:100%;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}#sc::-webkit-scrollbar,#car::-webkit-scrollbar{display:none}
+main{position:relative;max-width:460px;min-height:100%;margin:auto;padding:calc(var(--u)*2.4 + env(safe-area-inset-top)) 0 calc(var(--u)*1.6 + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;will-change:transform}
+main>*{will-change:transform}
+.av{width:calc(var(--u)*14.5);height:calc(var(--u)*14.5);border-radius:50%;border:4px solid #fff;box-shadow:0 8px 22px #0005;margin:0 auto;display:block}
+h1{font:400 calc(var(--u)*5.2)/1.2 M,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#fff;margin-top:calc(var(--u)*1.2)}
+.sub{padding:0 26px;font-size:calc(var(--u)*2.65);line-height:1.45;text-wrap:balance}
+#sh{position:absolute;inset-inline-start:16px;top:calc(var(--u)*4 + env(safe-area-inset-top));width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--green);box-shadow:0 4px 14px #0004;display:grid;place-items:center;z-index:2}
+button{font:inherit;cursor:pointer}
+#car{display:flex;gap:12px;overflow:auto hidden;scroll-snap-type:x mandatory;padding:calc(var(--u)*1.7) 16px 16px;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+.s{position:relative;flex:0 0 min(84%,calc(var(--u)*49));scroll-snap-align:center;border-radius:18px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 7px 16px #0006;transition:transform .35s cubic-bezier(.3,1.5,.5,1);background:#07120d}
+.s img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.sw{position:absolute;inset-inline-end:10px;bottom:9px;display:flex;align-items:center;gap:7px;background:var(--green);color:#fff;border-radius:99px;padding:5px 12px 5px 6px;font-weight:800;font-size:13px;transition:opacity .3s}
+.sw i{width:19px;height:19px;border-radius:50%;background:var(--gold);display:grid;place-items:center;animation:sw 1.3s infinite ease-in-out}
+@keyframes sw{50%{transform:translateX(5px)}}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:-6px}.dots i{width:7px;height:7px;border-radius:9px;background:#ffffff55;transition:.3s}.dots i.on{width:21px;background:var(--gold)}
+.price{display:flex;align-items:center;justify-content:center;gap:14px;margin:calc(var(--u)*1.4) 16px 0}
+.now{font:800 calc(var(--u)*6.6)/1 T,sans-serif;color:var(--gold)}
+.side{text-align:start;line-height:1.3;font-size:15px}.side s{color:#ff8d80;font-weight:800;font-size:18px;text-decoration-thickness:2px}.side b{font-weight:800;color:#fff}
+.till{display:inline-block;margin:calc(var(--u)*.9) auto 0;align-self:center;background:#cc2f26;color:#fff;border-radius:99px;padding:5px 15px;font-weight:800;font-size:14.5px}
+.go{position:relative;margin:calc(var(--u)*1.9) 16px 0;height:calc(var(--u)*9.2);min-height:50px;border-radius:20px;background:var(--gold);color:#141b52;font-weight:800;font-size:calc(var(--u)*3.35);display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;box-shadow:0 6px 0 var(--deep),0 14px 22px #0006}
+.go .in{display:flex;align-items:center;gap:12px}
+.go.press{transform:translateY(5px) scale(.975)!important;box-shadow:0 1px 0 var(--deep),0 5px 10px #0006}
+.go:not(.press){animation:wig 4.2s 1.6s infinite}
+@keyframes wig{0%,18%,100%{rotate:0deg}3%{rotate:-1.7deg}6%{rotate:1.7deg}9%{rotate:-1.3deg}12%{rotate:1deg}15%{rotate:-.4deg}}
+.ar{position:absolute;inset-inline-end:8px;top:-34px;width:46px;height:54px;animation:ar 1s infinite cubic-bezier(.5,0,.5,1);filter:drop-shadow(0 3px 3px #0003);pointer-events:none}
+@keyframes ar{50%{transform:translateY(9px)}}
+.fine{font-size:13px;color:var(--soft);margin:calc(var(--u)*2.3) 16px 0;line-height:1.4}
+#ov{position:fixed;inset:0;background:#0b1a13a6;opacity:0;pointer-events:none;transition:opacity .28s;z-index:5}
+#sheet{position:fixed;inset:auto 0 0;max-width:460px;margin:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .42s cubic-bezier(.2,1.15,.35,1),visibility 0s .42s;z-index:6;visibility:hidden;touch-action:none}
+.open #ov{opacity:1;pointer-events:auto}.open #sheet{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,1.15,.35,1)}
+#sheet::after{content:'';position:absolute;inset:100% 0 auto;height:60px;background:#fff}
+.grab{width:44px;height:5px;border-radius:9px;background:#cfd8d2;margin:0 auto 12px}
+#sheet h2{font:400 23px/1.3 M,T;color:var(--green)}
+.lk{color:#4a4f7a;display:flex;align-items:center;gap:10px;background:#eef4f0;border-radius:14px;padding:6px 14px 6px 6px;margin:14px 0 16px}
+.lk bdi{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;color:#4a4f7a;text-align:left}
+.lk button{border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:800;font-size:15px;height:44px;padding:0 18px;min-width:86px}
+.ap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ap a{color:#1b2468;text-decoration:none;font-size:13.5px;transition:scale .15s}.ap a:active{scale:.9}
+.ap svg{display:block;width:54px;height:54px;margin:0 auto 6px}
+#x{position:absolute;inset-inline-end:12px;top:12px;width:44px;height:44px;border:0;background:none;color:#4a4f7a;font-size:27px;line-height:1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<main>
-<h1>No gym? <b>No excuse.</b></h1>
-<p class="sub">Every muscle. 60 exercises. All at home.</p>
-<img class="book" src="book.webp" width="554" height="841" alt="Built at Home book cover">
-<ul>
-<li><i>🔴</i><span><b>Start and finish pictures</b> for every exercise, working muscle in red</span></li>
-<li><i>📅</i><span><b>12-week plan.</b> Open the page, do the workout</span></li>
-<li><i>🎯</i><span>Sets and reps for <b>beginner to advanced</b></span></li>
-<li><i>🎒</i><span>All you need: <b>a backpack, a chair, a table and a towel</b></span></li>
-<li><i>🍗</i><span><b>Food, warm-up and tracker</b> pages included</span></li>
-</ul>
-<p class="fine">107-page PDF in English. General information, not medical advice.</p>
-</main>
-<div class="bar"><div>
-<a class="go" id="go" href="https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH">Get the book <span id="pr">$7.99</span></a>
-<p class="note" id="nt">Launch price until Jan 23, then <b>$29.99</b></p>
-</div></div>
+</head>
+<body>
+<div id="sc"><main id="m">
+<button id="sh" data-p="1.3" aria-label="Share this page"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 7.5 12 3l4.500 4.500M5 12v7.500h14V12"/></svg></button>
+<img class="av" src="avatar.webp" alt="The Gym By Me" width="160" height="160" data-p="1.25">
+<h1 data-p="1.12">Built at Home</h1>
+<p class="sub" data-p="1.05">Every muscle. 60 exercises. Zero gym. 12-week plan inside.</p>
+<div id="car" data-p="1" tabindex="0" aria-label="Book pictures">
+<div class="s"><img src="cover.webp" alt="The book and its pages"><span class="sw"><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#2a1d02" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6.500 2.500 10 6l-3.500 3.500"/></svg></i>Swipe</span></div>
+<div class="s"><img src="inside.webp" alt="Exercise pages with start and finish pictures"></div>
+<div class="s"><img src="plan.webp" alt="12-week plan, workouts, food and tracker pages"></div>
+</div>
+<div class="dots" data-p="1"><i class="on"></i><i></i><i></i></div>
+<div class="price" data-p=".9"><bdi class="now" id="now" dir="ltr">$7.99</bdi><div class="side" id="side"><s>$29.99</s><br><b>107-page PDF</b></div></div>
+<span class="till" id="till" data-p=".85">Launch price until January 23</span>
+<a class="go" id="go" data-p=".75" href="https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.500 10 12 14.500 16.500 10M4.500 20h15"/></svg><span>Get the book</span>
+<svg class="ar" viewBox="0 0 46 54"><path d="M15 4h16v22h10L23 50 5 26h10z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M15 4h16v22h10L23 50 5 26h10z" fill="#ffc21a" stroke="#1b1608" stroke-width="3" stroke-linejoin="round"/><path d="M16.500 5.500h5V28H9.500L23 46V28h-1.500" fill="#ff9d0a"/></svg></a>
+<p class="fine" data-p=".6">Download right after payment.<br>General information, not medical advice.</p>
+</main></div>
+<div id="ov"></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><button id="x" aria-label="Close">×</button><h2 id="sht">Send it to your gym buddy</h2>
+<div class="lk"><bdi id="url" dir="ltr"></bdi><button id="cp">Copy</button></div>
+<div class="ap" id="ap"></div></section>
 <script>
-// In Instagram, Facebook or TikTok the button hands the page to the phone's real browser; if that fails it opens here.
-const path='thegymbyme.gumroad.com/l/built-at-home/LAUNCH',web='https://'+path,ua=navigator.userAgent,go=document.getElementById('go');
+{
+const $=i=>document.getElementById(i),m=$('m'),sc=$('sc'),car=$('car'),go=$('go'),sheet=$('sheet'),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+
+/* 1. The page follows the finger up and down like rubber, each part a little differently, and springs back */
+const parts=[...m.querySelectorAll('[data-p]')].map(e=>[e,+e.dataset.p]);const av=m.querySelector('.av');let y=0,v=0,raf=0,drag=null,last=0;
+const paint=()=>{for(const [e,p] of parts)e.style.transform=y?`translate3d(0,${(y*(y>0?2-p:p)).toFixed(2)}px,0)`:'';const k=Math.min(Math.abs(y)/900,.06);av.style.scale=y>0?1+k*2:1-k};
+const spring=t=>{const d=Math.min((t-last)/1000||.016,.032);last=t;for(let i=0;i<2;i++){v+=(-210*y-15*v)*d/2;y+=v*d/2}if(Math.abs(y)<.3&&Math.abs(v)<6){y=v=0;paint();raf=0;return}paint();raf=requestAnimationFrame(spring)};
+const free=()=>{cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(spring)};
+const rub=d=>{const L=innerHeight*.42;return Math.sign(d)*L*(1-1/(Math.abs(d)*.62/L+1))},unrub=q=>{const L=innerHeight*.42,a=Math.min(Math.abs(q),L*.95);return Math.sign(q)*L/.62*(1/(1-a/L)-1)};
+const start=(x,Y)=>{cancelAnimationFrame(raf);raf=0;drag={x,Y,off:unrub(y),dir:y?'y':'',py:Y,pt:performance.now(),top:sc.scrollTop}};
+const move=(x,Y,e)=>{if(!drag)return;const dx=x-drag.x,dy=Y-drag.Y;if(!drag.dir){if(Math.hypot(dx,dy)<6)return;drag.dir=Math.abs(dx)>Math.abs(dy)?'x':'y'}if(drag.dir=='x')return;
+  const max=sc.scrollHeight-sc.clientHeight,want=drag.top-dy;let over=dy;if(max>1){sc.scrollTop=Math.max(0,Math.min(max,want));over=want<0?-want:want>max?max-want:0}
+  if(e.cancelable)e.preventDefault();const t=performance.now(),n=rub(over+drag.off);if(t>drag.pt)v=.6*v+.4*(n-y)/((t-drag.pt)/1000);drag.pt=t;y=n;paint();go.classList.remove('press')};
+const end=()=>{if(!drag)return;const moved=drag.dir=='y';drag=null;v=Math.max(-1800,Math.min(1800,v));if(y||v){if(moved&&Math.abs(y)>40)buzz(8);free()}};
+sc.addEventListener('touchstart',e=>{if(e.touches.length==1)start(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+sc.addEventListener('touchmove',e=>move(e.touches[0].clientX,e.touches[0].clientY,e),{passive:false});
+sc.addEventListener('touchend',end);sc.addEventListener('touchcancel',end);
+/* mouse, for computers */
+let mouse=0,slid=0;sc.addEventListener('mousedown',e=>{if(e.target.closest('#car'))return;mouse=1;slid=0;start(e.clientX,e.clientY)});addEventListener('mousemove',e=>{if(mouse){move(e.clientX,e.clientY,e);if(drag&&drag.dir)slid=1}});addEventListener('mouseup',()=>{if(mouse){mouse=0;end()}});sc.addEventListener('dragstart',e=>e.preventDefault());
+let wt;sc.addEventListener('wheel',e=>{if(sc.scrollHeight-sc.clientHeight>1)return;cancelAnimationFrame(raf);raf=0;y=rub(unrub(y)-e.deltaY*.35);v=0;paint();clearTimeout(wt);wt=setTimeout(free,60)},{passive:true});
+/* the page comes up from below when it opens */
+if(!calm){y=innerHeight*.16;v=0;paint();free()}
+
+/* 2. Pictures: swipe, dots, the picture gives a little under the finger */
+const S=[...car.children],D=[...document.querySelectorAll('.dots i')];let cur=0;
+car.addEventListener('scroll',()=>{const c=car.getBoundingClientRect(),mid=c.left+c.width/2;let b=0,bd=1e9;S.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;b=i}});if(b!=cur){cur=b;buzz(6);D.forEach((d,i)=>d.classList.toggle('on',i==b))}if(Math.abs(car.scrollLeft)>14)car.querySelector('.sw').style.opacity=0},{passive:true});
+const show=i=>S[Math.max(0,Math.min(2,i))].scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'});
+car.addEventListener('click',e=>{const i=S.indexOf(e.target.closest('.s'));if(i>-1)show(i==cur?(cur+1)%3:i)});
+car.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();show(cur+(e.key=='ArrowRight'?1:-1))}});
+S.forEach(s=>{const off=()=>s.style.transform='';s.addEventListener('pointerdown',e=>{if(calm)return;const r=s.getBoundingClientRect(),a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;s.style.transform=`perspective(700px) rotateY(${a*13}deg) rotateX(${-b*13}deg) scale(.975)`});for(const n of ['pointerup','pointercancel','pointerleave'])s.addEventListener(n,off)});
+
+/* 3. The button sinks under the finger. In Instagram, Facebook or TikTok it hands the shop to the phone's real browser; if that fails it opens here. */
+go.addEventListener('pointerdown',()=>{go.classList.add('press');buzz(12)});for(const n of ['pointerup','pointercancel','pointerleave'])go.addEventListener(n,()=>go.classList.remove('press'));
+const path='thegymbyme.gumroad.com/l/built-at-home/LAUNCH',web='https://'+path,ua=navigator.userAgent;
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
 const out=/Android/i.test(ua)?'intent://'+path+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':/iPhone|iPad|iPod/i.test(ua)?'x-safari-'+web:web;
-if(inApp)go.addEventListener('click',e=>{e.preventDefault();location.href=out;setTimeout(()=>{if(!document.hidden)location.href=web},4000)});
-// The launch price ends with the Gumroad discount code.
-if(Date.now()>=Date.UTC(2027,0,24)){document.getElementById('pr').textContent='$29.99';document.getElementById('nt').textContent='Download right after payment'}
+go.addEventListener('click',e=>{if(slid){slid=0;e.preventDefault();return}if(!inApp)return;e.preventDefault();leave()});
+/* While the "leave the app?" message is open the shop loads behind it, so "Go back" lands on the shop at once. If the real browser opened, this page is hidden and stays as it is. */
+let lt=0,ft=0,out1=0;const here=()=>{stop();if(!document.hidden)location.href=web},stop=()=>{clearTimeout(lt);clearTimeout(ft);out1=0};
+const leave=()=>{stop();out1=performance.now();location.href=out;lt=setTimeout(here,1500)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+addEventListener('focus',()=>{if(out1){clearTimeout(ft);ft=setTimeout(here,350)}});
+addEventListener('pointerdown',()=>{if(out1&&performance.now()-out1>400)here()},true);
+/* The launch price ends with the Gumroad discount code. */
+if(Date.now()>=Date.UTC(2027,0,24)){$('now').textContent='$29.99';$('side').innerHTML='<b>107-page PDF</b>';$('till').remove()}
+
+/* 4. Share sheet: comes up from below, pull it down to close */
+const url=location.href.split(/[?#]/)[0],u=encodeURIComponent(url),txt=encodeURIComponent('Built at Home: every muscle, 60 exercises, zero gym');$('url').textContent=url.replace(/^https?:\/\//,'');
+const I={wa:['#25d366','<path d="M27 13a13.500 13.500 0 0 0-11.700 20.200L13.500 40l7-1.800A13.500 13.500 0 1 0 27 13zm-5 7.200c.6 0 1 0 1.300.8l1 2.400c.2.500-.8 1.400-1 1.800.9 2 2.800 3.600 5 4.400.4-.3 1.300-1.600 1.800-1.400l2.500 1.200c.5.2.5.7.4 1.200-.3 1.700-2 2.600-3.700 2.400-5-.7-9.300-5-9.800-9 0-1.800 1-3.500 2.500-3.800z" fill="#fff"/>'],fb:['#1877f2','<path d="M29.500 41V28.500h4.200l.7-5h-4.900v-3c0-1.500.5-2.500 2.600-2.500h2.500v-4.400c-.6-.1-2-.2-3.700-.2-3.800 0-6.300 2.200-6.300 6.400v3.700h-4.200v5h4.200V41z" fill="#fff"/>'],tg:['#2aabee','<path d="M13 26.500 39.500 16c1.200-.4 2.300.3 1.900 2.200l-4.500 20c-.3 1.500-1.300 1.800-2.600 1.100l-6.600-4.900-3.200 3.100c-.4.4-.7.700-1.300.700l.5-6.900 12.300-11.100c.5-.5-.1-.7-.8-.3L20 29.700l-6.700-2.100c-1.400-.4-1.400-1-.3-1.100z" fill="#fff"/>'],x:['#000','<path d="M16 15h6.200l5.700 8 6.900-8H38l-8.600 10L39 39h-6.200l-6.300-8.800L19 39h-3.300l9.400-10.900zm4 1.900 14.200 20.200h1.500L21.600 16.900z" fill="#fff"/>']};
+$('ap').innerHTML=[['wa','WhatsApp','https://wa.me/?text='+txt+'%20'+u],['fb','Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['tg','Telegram','https://t.me/share/url?url='+u+'&text='+txt],['x','X','https://x.com/intent/post?url='+u+'&text='+txt]].map(([k,n,h])=>`<a href="${h}" target="_blank" rel="noopener"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="${I[k][0]}"/>${I[k][1]}</svg>${n}</a>`).join('');
+const open=o=>{B.classList.toggle('open',o);sheet.style.transform='';sheet.style.transition='';$('ov').style.opacity='';o?$('x').focus({preventScroll:true}):$('sh').focus({preventScroll:true})};
+$('sh').addEventListener('click',()=>{buzz(8);open(true)});$('ov').addEventListener('click',()=>open(false));$('x').addEventListener('click',()=>open(false));addEventListener('keydown',e=>{if(e.key=='Escape')open(false)});
+let sy=null,sd=0,st=0;sheet.addEventListener('touchstart',e=>{sy=e.touches[0].clientY;sd=0;st=performance.now();sheet.style.transition='none'},{passive:true});
+sheet.addEventListener('touchmove',e=>{e.preventDefault();const d=e.touches[0].clientY-sy;sd=d>0?d:-Math.sqrt(-d)*2.2;sheet.style.transform=`translateY(${sd}px)`;$('ov').style.opacity=Math.max(.2,1-Math.max(0,sd)/420)},{passive:false});
+sheet.addEventListener('touchend',()=>{sheet.style.transition='';const fast=sd/(performance.now()-st)>.6;if(sd>110||(sd>30&&fast)){buzz(8);open(false)}else{sheet.style.transform='';$('ov').style.opacity=''}});
+$('cp').addEventListener('click',()=>{const b=$('cp'),ok=()=>{b.textContent='Copied ✓';buzz(10);setTimeout(()=>b.textContent='Copy',1600)},old=()=>{const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';B.append(t);t.select();const r=document.execCommand('copy');t.remove();if(r)ok()};navigator.clipboard?navigator.clipboard.writeText(url).then(ok,old):old()});
+}
 </script>
+</body>
 </html>
