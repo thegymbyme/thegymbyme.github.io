@@ -63,7 +63,6 @@ button{font:inherit;cursor:pointer}
 #ld i{width:170px;height:7px;border-radius:9px;background:#ffffff30;overflow:hidden;position:relative}#ld i::after{content:'';position:absolute;inset:0;width:45%;border-radius:9px;background:var(--gold);animation:ld .9s infinite ease-in-out alternate}@keyframes ld{from{left:0}to{left:55%}}
 #ld a{color:var(--gold);font-weight:800;padding:14px;opacity:0;animation:la .3s 3.5s forwards}@keyframes la{to{opacity:1}}
 </style>
-<script type="speculationrules">{"prefetch":[{"source":"list","urls":["https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH"],"eagerness":"immediate"}]}</script>
 </head>
 <body>
 <div id="sc"><main id="m">
@@ -123,13 +122,19 @@ S.forEach(s=>{const off=()=>s.style.transform='';s.addEventListener('pointerdown
 
 /* 3. The button sinks under the finger. In Instagram, Facebook or TikTok it hands the shop to the phone's real browser; if that fails it opens here. */
 go.addEventListener('pointerdown',()=>{go.classList.add('press');buzz(12)});for(const n of ['pointerup','pointercancel','pointerleave'])go.addEventListener(n,()=>go.classList.remove('press'));
-const path='thegymbyme.gumroad.com/l/built-at-home/LAUNCH',web='https://'+path,ua=navigator.userAgent;
+const ua=navigator.userAgent,src=/Instagram/i.test(ua)?'instagram':/FBAN|FBAV|FB_IAB/i.test(ua)?'facebook':/musical_ly|BytedanceWebview|TikTok/i.test(ua)?'tiktok':'other',os=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)?'ios':'other';
+/* Anonymous counter: page opened, button tapped, real browser opened. No names, no addresses, nothing that outlives the visit. Add ?test to a link to stay out of the numbers. */
+let sid='';try{sid=sessionStorage.getItem('sid')||''}catch(e){}if(!sid){sid=Math.random().toString(36).slice(2,12).padEnd(10,'0');try{sessionStorage.setItem('sid',sid)}catch(e){}}
+const test=/[?&]test/.test(location.search),count=ev=>{if(!test)try{navigator.sendBeacon('https://kwakrxgmfydsdrwxwjbo.supabase.co/rest/v1/rpc/hit?apikey=sb_publishable_6sEXg5pUWHQkvsEGoWIZSg_aJ0TD0QD',['gym',ev,src,os,sid].join('|'))}catch(e){}};count('view');
+const shop='https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH?utm_source='+src+'&utm_medium=';
+
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
-const out=/Android/i.test(ua)?'intent://'+path+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':/iPhone|iPad|iPod/i.test(ua)?'x-safari-'+web:web;
-go.addEventListener('click',e=>{if(slid){slid=0;e.preventDefault();return}if(!inApp)return;e.preventDefault();leave()});
+const web=shop+(inApp?'inapp':'browser'),hop='thegymbyme.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');go.href=web;document.querySelector('#ld a').href=web;
+const out=os=='android'?'intent://'+hop+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':os=='ios'?'x-safari-https://'+hop:web;
+go.addEventListener('click',e=>{if(slid){slid=0;e.preventDefault();return}count('tap');if(!inApp){count('browser');return}e.preventDefault();leave()});
 /* Instagram's "leave the app?" message hides or even reloads this page. So the tap is remembered, and the shop opens here by itself: behind the message after a second, or as soon as the visitor is back in any way. */
 let t0=0,lt=0;const mark=x=>{t0=x;try{x?sessionStorage.setItem('left',x):sessionStorage.removeItem('left')}catch(e){}},left=()=>{let x=t0;try{x=x||+sessionStorage.getItem('left')}catch(e){}return x&&Date.now()-x<18e5?x:0};
-$('li').src=av.src;
+$('li').src=av.src;{const x=document.createElement('script');x.type='speculationrules';x.textContent=JSON.stringify({prefetch:[{source:'list',urls:[web],eagerness:'immediate'}]});document.head.append(x)}
 const here=()=>{if(!left())return;clearTimeout(lt);mark(0);B.classList.add('load');location.href=web},back=()=>{const x=left();if(x&&!document.hidden){B.classList.add('load');clearTimeout(lt);lt=setTimeout(here,Math.max(30,x+500-Date.now()))}};
 /* The loading screen is already there behind the message, so "Go back" never lands on a page that looks stuck. */
 const leave=()=>{if(B.classList.contains('load'))return;mark(Date.now());B.classList.add('load');location.href=out;clearTimeout(lt);lt=setTimeout(here,500)};
