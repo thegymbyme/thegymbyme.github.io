@@ -60,7 +60,8 @@ button{font:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #ld{position:fixed;inset:0;z-index:9;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}.load #ld{display:flex}
 #ld img{width:118px;height:118px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 22px #0004}#ld b{font:400 27px/1.3 M,T,sans-serif;color:#fff}#ld p{color:var(--soft)}
-#ld a{margin-top:10px;width:min(100%,360px);padding:17px 12px 15px;border-radius:20px;background:var(--gold);color:#141b52;font-weight:800;font-size:22px;text-decoration:none;box-shadow:0 6px 0 var(--deep)}#ld a:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}#ld button{border:0;background:none;color:var(--soft);font-size:15px;padding:14px;text-decoration:underline}
+#ld i{width:170px;height:7px;border-radius:9px;background:#ffffff30;overflow:hidden;position:relative}#ld i::after{content:'';position:absolute;inset:0;width:45%;border-radius:9px;background:var(--gold);animation:ld .9s infinite ease-in-out alternate}@keyframes ld{from{left:0}to{left:55%}}
+#ld a{color:var(--gold);font-weight:800;padding:14px;opacity:0}.load #ld a{animation:la .3s 3.5s forwards}@keyframes la{to{opacity:1}}
 </style>
 </head>
 <body>
@@ -81,7 +82,7 @@ button{font:inherit;cursor:pointer}
 <svg class="ar" viewBox="0 0 46 54"><path d="M15 4h16v22h10L23 50 5 26h10z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M15 4h16v22h10L23 50 5 26h10z" fill="#ffc21a" stroke="#1b1608" stroke-width="3" stroke-linejoin="round"/><path d="M16.500 5.500h5V28H9.500L23 46V28h-1.500" fill="#ff9d0a"/></svg></a>
 <p class="fine" data-p=".6">Download right after payment.<br>General information, not medical advice.</p>
 </main></div>
-<div id="ld"><img id="li" alt=""><b>One tap left</b><p>Your book is waiting on the shop page</p><a id="on" href="#">Continue to the book</a><button id="bk">Back to the page</button></div>
+<div id="ld" role="status"><img id="li" alt=""><b>Opening your book…</b><p>One second</p><i></i><a id="on" href="#">Not opening? Tap here</a></div>
 <div id="ov"></div>
 <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="grab"></div><button id="x" aria-label="Close">×</button><h2 id="sht">Send it to your gym buddy</h2>
 <div class="lk"><bdi id="url" dir="ltr"></bdi><button id="cp">Copy</button></div>
@@ -131,11 +132,14 @@ const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWe
 const web=shop+(inApp?'inapp':'browser'),hop='thegymbyme.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');go.href=web;$('on').href=web;
 const out=os=='android'?'intent://'+hop+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':os=='ios'?'x-safari-https://'+hop:web;
 go.addEventListener('click',e=>{if(slid){slid=0;e.preventDefault();return}count('tap');if(!inApp){count('browser');return}e.preventDefault();leave()});
-/* Behind Instagram's "leave the app?" message waits a screen with one big button, so "Go back" is one tap from the shop. Nothing loads by itself there: that made Instagram show "unknown error". */
-$('li').src=av.src;const show2=o=>{B.classList.toggle('load',o);if(!o)$('on').textContent='Continue to the book'};
-const leave=()=>{location.href=out;setTimeout(()=>show2(true),350)};
-$('on').addEventListener('click',()=>{count('inapp');buzz(12);$('on').textContent='Opening…'});$('bk').addEventListener('click',()=>show2(false));
-addEventListener('pageshow',e=>{if(e.persisted)show2(false)});
+/* Behind Instagram's "leave the app?" message waits the loading screen. When the message closes with "Go back" the shop opens here by itself. It does not start while the message is still up: that seemed to make Instagram show "unknown error". */
+$('li').src=av.src;let gone=0,away=0,lt=0,done=0;const show2=o=>B.classList.toggle('load',o);
+const here=c=>{if(!gone||done||document.hidden)return;done=1;clearTimeout(lt);if(c)count('inapp');location.href=web},soon=(ms,c)=>{clearTimeout(lt);lt=setTimeout(()=>here(c),ms)};
+const leave=()=>{if(gone)return;gone=1;away=done=0;location.href=out;setTimeout(()=>show2(true),150);soon(1200,0)};
+const cover=()=>{if(gone&&!done){away=1;soon(15000,0)}},back=()=>{if(gone&&away&&!document.hidden)soon(300,1)};
+addEventListener('blur',cover);addEventListener('focus',back);document.addEventListener('visibilitychange',()=>document.hidden?cover():back());
+$('on').addEventListener('click',()=>{if(!done)count('inapp');done=1;clearTimeout(lt)});
+addEventListener('pageshow',e=>{if(e.persisted){gone=away=done=0;show2(false)}});
 /* The launch price ends with the Gumroad discount code. */
 if(Date.now()>=Date.UTC(2027,0,24)){$('now').textContent='$29.99';$('side').innerHTML='<b>107-page PDF</b>';$('till').remove()}
 
