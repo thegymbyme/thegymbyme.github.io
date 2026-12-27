@@ -129,7 +129,9 @@ const test=/[?&]test/.test(location.search),count=ev=>{if(!test)try{navigator.se
 const shop='https://thegymbyme.gumroad.com/l/built-at-home/LAUNCH?utm_source='+src+'&utm_medium=';
 
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
-const web=shop+(inApp?'inapp':'browser'),hop='thegymbyme.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');go.href=web;$('on').href=web;
+const web=shop+(inApp?'inapp':'browser'),hop='thegymbyme.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');/* Gumroad keeps only the page a buyer came from, so the address says where the shop was opened: /?app inside the app, /go.html in the browser. */
+if(inApp)try{history.replaceState(null,'','/?app'+(test?'&test':''));const r=document.createElement('meta');r.name='referrer';r.content='unsafe-url';document.head.append(r)}catch(e){}
+go.href=web;$('on').href=web;
 const out=os=='android'?'intent://'+hop+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':os=='ios'?'x-safari-https://'+hop:web;
 go.addEventListener('click',e=>{if(slid){slid=0;e.preventDefault();return}count('tap');if(!inApp){count('browser');return}e.preventDefault();leave()});
 /* Behind Instagram's "leave the app?" message waits the loading screen. When the message closes with "Go back" the shop opens here by itself. It does not start while the message is still up: that seemed to make Instagram show "unknown error". */
